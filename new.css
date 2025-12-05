@@ -1,0 +1,222 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    font-family: "Poppins", sans-serif;
+    overflow: hidden;
+}
+
+/* Fullscreen container */
+.animation-box {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Base text style */
+.animation-box div {
+    position: absolute;
+    width: 90%;
+    text-align: center;
+    font-size: 12vw;
+    /* ~65% of screen width */
+    font-weight: 700;
+
+    /* Dark-pink → white gradient */
+    background: linear-gradient(45deg, #c71585, #ffffff);
+
+    /* Fix for -webkit-background-clip error */
+    -webkit-background-clip: text;
+    /* Chrome, Safari */
+    background-clip: text;
+    /* Standard */
+    -webkit-text-fill-color: transparent;
+    /* Chrome, Safari */
+    color: transparent;
+    /* Standard fallback */
+
+    line-height: 1.3;
+    opacity: 0;
+
+    text-shadow: 0 0 25px rgba(255, 20, 147, 0.55);
+    padding: 0 10px;
+
+    animation-duration: 15s;
+    /* total cycle */
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: forwards;
+}
+
+/* Sequence animations */
+.first-text {
+    animation-name: showFirst;
+}
+
+.second-text {
+    animation-name: showSecond;
+}
+
+.third-text {
+    animation-name: showThird;
+}
+
+.fourth-text {
+    animation-name: showFourth;
+}
+
+.fifth-text {
+    animation-name: showFifth;
+}
+
+/* Keyframes for each text */
+@keyframes showFirst {
+
+    0%,
+    13% {
+        opacity: 0;
+    }
+
+    15%,
+    25% {
+        opacity: 1;
+    }
+
+    28%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes showSecond {
+
+    0%,
+    28% {
+        opacity: 0;
+    }
+
+    30%,
+    40% {
+        opacity: 1;
+    }
+
+    43%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes showThird {
+
+    0%,
+    43% {
+        opacity: 0;
+    }
+
+    45%,
+    55% {
+        opacity: 1;
+    }
+
+    58%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes showFourth {
+
+    0%,
+    58% {
+        opacity: 0;
+    }
+
+    60%,
+    70% {
+        opacity: 1;
+    }
+
+    73%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes showFifth {
+
+    0%,
+    73% {
+        opacity: 0;
+    }
+
+    75%,
+    85% {
+        opacity: 1;
+    }
+
+    88%,
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Floating heart particles */
+.hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.hearts::before,
+.hearts::after {
+    content: "❤";
+    position: absolute;
+    font-size: 1.5rem;
+    color: #c71585;
+    /* dark-pink hearts */
+    animation: floatHeart 5s linear infinite;
+}
+
+.hearts::after {
+    left: 50%;
+    animation-delay: 2s;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateY(50vh) scale(1);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-10vh) scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* Responsive font */
+@media (max-width: 400px) {
+    .animation-box div {
+        font-size: 14vw;
+    }
+}
